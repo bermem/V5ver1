@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🌌 SINGULARITY AI MUSIC ENGINE v7</title>
+<style>
+body{background:#03040a;color:#fff;font-family:Arial;text-align:center;padding:20px}
+button{padding:14px 22px;font-size:15px;background:#00ffc3;border:none;border-radius:10px;cursor:pointer;margin:6px}
+textarea{width:95%;height:120px;margin:6px;background:#111;color:#0f0;padding:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<h1>🌠 SINGULARITY AI MUSIC ENGINE v7</h1>
+<h3>AUTO EMPIRE SYSTEM (FULL AUTOMATION READY)</h3>
+
+<button onclick="generateBatch()">🚀 GENERATE 30 TRACKS</button>
+<button onclick="copyAll()">📋 COPY ALL</button>
+<button onclick="exportJSON()">💾 EXPORT JSON</button>
+
+<div id="container"></div>
+
+<script>
+
+// ===== LIBRARIES =====
+const genres=["lofi jazz","cinematic piano","ambient","chillhop","dream pop","jazz cafe","epic orchestral","ambient piano"];
+const moods=["relaxing","emotional","deep focus","romantic","nostalgic","dreamy","peaceful"];
+const tempos=["60 BPM","70 BPM","80 BPM","90 BPM"];
+const chords=[
+"Cmaj7 - Am7 - Dm7 - G7",
+"Fmaj7 - Em7 - Am7 - G",
+"Dm9 - G13 - Cmaj7",
+"Am7 - Dm7 - G7 - Cmaj7",
+"Gmaj7 - D/F# - Em7 - Cmaj7"
+];
+
+const words1=["Midnight","Eternal","Neon","Silent","Golden","Lost","Velvet","Infinite","Crystal","Dream"];
+const words2=["Rain","City","Ocean","Sky","Memory","Love","Light","Echo"];
+const words3=["Cafe","Dreams","Journey","Reflections","Vibes","Moments","Atmosphere"];
+
+const visuals=[
+"lofi anime girl rainy window",
+"cozy jazz cafe night",
+"cyberpunk city rain",
+"sunset ocean calm",
+"piano candle room",
+"lofi study room rain",
+"night city skyline"
+];
+
+let usedSet=new Set();
+let allData=[];
+
+function random(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function uniqueTitle(){
+ let t;
+ do{
+  t=`${random(words1)} ${random(words2)} ${random(words3)} ${Math.floor(Math.random()*9999999)}`;
+ }while(usedSet.has(t));
+ usedSet.add(t);
+ return t;
+}
+
+function generateOne(){
+ const title=uniqueTitle();
+ const genre=random(genres);
+ const mood=random(moods);
+ const tempo=random(tempos);
+ const chord=random(chords);
+ const visual=random(visuals);
+
+ const suno=`TITLE: ${title}\nGENRE: ${genre}\nMOOD: ${mood}\nTEMPO: ${tempo}\nCHORDS: ${chord}\nSTYLE: viral instrumental, emotional hook, loopable, cinematic, spotify-ready`;
+
+ const grok=`ultra detailed ${visual}, cinematic lighting, 4k, seamless loop, no flicker, youtube background`;
+
+ const seoTitle=`${title} | Relaxing ${genre} Music (2 Hours)`;
+ const seoDesc=`Enjoy ${mood} ${genre} music perfect for study, focus and relaxation.`;
+ const tags=`relaxing music, ${genre}, study music, instrumental, focus music`;
+
+ return {title,suno,grok,seoTitle,seoDesc,tags};
+}
+
+function generateBatch(){
+ const container=document.getElementById("container");
+ container.innerHTML="";
+ allData=[];
+
+ for(let i=0;i<30;i++){
+  const d=generateOne();
+  allData.push(d);
+
+  const block=document.createElement("div");
+
+  block.innerHTML=`
+  <div class="grid">
+   <textarea>${d.suno}</textarea>
+   <textarea>${d.grok}</textarea>
+  </div>
+  <textarea>${d.seoTitle}\n${d.seoDesc}\n${d.tags}</textarea>
+  <hr>
+  `;
+
+  container.appendChild(block);
+ }
+}
+
+function copyAll(){
+ let text="";
+ document.querySelectorAll("textarea").forEach(t=>{
+  text+=t.value+"\n\n";
+ });
+ navigator.clipboard.writeText(text);
+ alert("Copied ALL");
+}
+
+function exportJSON(){
+ const blob=new Blob([JSON.stringify(allData,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="ai_music_data.json";
+ a.click();
+}
+
+</script>
+
+</body>
+</html>
